@@ -1,0 +1,143 @@
+erDiagram
+    COUNTRY {
+        string code PK
+        string name_en
+        string name_fr
+        string flag
+    }
+
+    CLUB {
+        string wikidata_qid PK
+        string country_code FK
+        string wikipedia_title
+        string name_en
+        string name_fr
+        string name_local
+        string category
+        string city
+        string stadium
+        int founded
+        float lon
+        float lat
+    }
+
+    COMPETITION {
+        string code PK
+        string country_code FK
+        string name_en
+        string name_fr
+        int level
+        string wikidata_qid
+        string wikipedia_title
+    }
+
+    SEASON {
+        string label PK
+        int start_year
+        string status
+        string content_hash
+    }
+
+    PLAYER {
+        string player_qid PK
+    }
+
+    BIRTH {
+        string player_qid PK, FK
+        date birth_date
+        string precision
+    }
+
+    PLAYER_PROFILE {
+        string player_qid PK, FK
+        string player
+        string full_name
+        string birth_place
+        int height_cm
+        date death_date
+        string photo_url
+    }
+
+    CAREER {
+        string player_qid PK, FK
+        int seq PK
+        int start_year
+        int end_year
+        string years_raw
+        string club_qid FK
+        string club_name
+        boolean loan
+        int apps
+        int goals
+    }
+
+    NATIONAL {
+        string player_qid PK, FK
+        int seq PK
+        string years_raw
+        string team_name
+        int caps
+        int goals
+    }
+
+    COMPETITION_CLUB {
+        string season PK, FK
+        string competition PK, FK
+        string club PK, FK
+    }
+
+    CLUB_SEASON {
+        string season PK, FK
+        string competition PK, FK
+        string club PK, FK
+        int players
+        string known_gap_reason
+    }
+
+    SQUAD {
+        string season PK, FK
+        string competition PK, FK
+        string club PK, FK
+        string player_qid PK, FK
+        string stint PK
+        string player
+        int shirt_number
+        string position
+        string nationality
+        float confidence
+    }
+
+    NATIONAL_TITLE {
+        string competition PK, FK
+        int year PK
+        string team PK
+        string player_qid PK, FK
+        string player_name
+        int shirt_number
+        string position
+    }
+
+    COUNTRY ||--o{ CLUB : contains
+    COUNTRY ||--o{ COMPETITION : hosts
+
+    PLAYER ||--o| BIRTH : has
+    PLAYER ||--o| PLAYER_PROFILE : has
+    PLAYER ||--o{ CAREER : records
+    PLAYER ||--o{ NATIONAL : represents
+    PLAYER ||--o{ SQUAD : selected_for
+    PLAYER ||--o{ NATIONAL_TITLE : wins
+
+    CLUB ||--o{ CAREER : appears_in
+    SEASON ||--o{ COMPETITION_CLUB : includes
+    COMPETITION ||--o{ COMPETITION_CLUB : includes
+    CLUB ||--o{ COMPETITION_CLUB : participates_in
+
+    SEASON ||--o{ CLUB_SEASON : describes
+    COMPETITION ||--o{ CLUB_SEASON : groups
+    CLUB ||--o{ CLUB_SEASON : has
+
+    SEASON ||--o{ SQUAD : applies_to
+    COMPETITION ||--o{ SQUAD : selects
+    CLUB ||--o{ SQUAD : fields
+
+    COMPETITION ||--o{ NATIONAL_TITLE : awards
